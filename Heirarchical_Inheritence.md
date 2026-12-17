@@ -31,6 +31,63 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
+class Details:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def show_details(self):
+        print("Name:", self.name)
+        print("Age:", self.age)
+
+
+# Employee class extending Details
+class Employee(Details):
+    def __init__(self, name, age, emp_id, department):
+        super().__init__(name, age)
+        self.emp_id = emp_id
+        self.department = department
+
+    def show_employee(self):
+        print("\n--- Employee Details ---")
+        self.show_details()
+        print("Employee ID:", self.emp_id)
+        print("Department:", self.department)
+
+
+# Patient class extending Details
+class Patient(Details):
+    def __init__(self, name, age, patient_id, disease):
+        super().__init__(name, age)
+        self.patient_id = patient_id
+        self.disease = disease
+
+    def show_patient(self):
+        print("\n--- Patient Details ---")
+        self.show_details()
+        print("Patient ID:", self.patient_id)
+        print("Disease:", self.disease)
+
+
+# Get user input for Employee
+print("Enter Employee Details:")
+emp_name = input("Name: ")
+emp_age = input("Age: ")
+emp_id = input("Employee ID: ")
+emp_dept = input("Department: ")
+
+employee = Employee(emp_name, emp_age, emp_id, emp_dept)
+employee.show_employee()
+
+# Get user input for Patient
+print("\nEnter Patient Details:")
+pat_name = input("Name: ")
+pat_age = input("Age: ")
+pat_id = input("Patient ID: ")
+pat_disease = input("Disease: ")
+
+patient = Patient(pat_name, pat_age, pat_id, pat_disease)
+patient.show_patient()
+
 ## Sample Output
 
